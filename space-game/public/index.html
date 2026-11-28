@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#05060f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Nebula Avcıları</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- Giriş ekranı -->
+<div id="menu" class="overlay">
+  <div class="panel menu-panel">
+    <h1>NEBULA<br><span>AVCILARI</span></h1>
+    <p class="sub">Uzayda avlan, kutuları topla, gemini geliştir.</p>
+    <input id="nameInput" maxlength="16" placeholder="Pilot adın" autocomplete="off">
+    <button id="btnOnline" class="primary">ÇEVRİMİÇİ OYNA</button>
+    <button id="btnOffline">TEK KİŞİLİK (ÇEVRİMDIŞI)</button>
+    <p id="menuMsg" class="msg"></p>
+    <details class="help">
+      <summary>Nasıl oynanır?</summary>
+      <ul>
+        <li>Boş yere <b>dokun</b>: gemin oraya gider. Parmağını basılı tut: takip eder.</li>
+        <li>Düşmana <b>dokun</b>: hedef seçilir. Tekrar dokun ya da <b>SALDIR</b>: lazer ateşi.</li>
+        <li><b>ROKET</b>: güçlü atış, 3 sn bekleme süresi.</li>
+        <li>Sarı <b>kutular</b>: kredi ve kristal. Üzerinden geç, topla.</li>
+        <li>Mavi halka <b>üs</b>: güvenli bölge, can ve kalkan dolar.</li>
+        <li><b>HANGAR</b>: kredi ve kristalle gemini geliştir.</li>
+      </ul>
+    </details>
+  </div>
+</div>
+
+<!-- Oyun arayüzü -->
+<div id="hud" class="hidden">
+  <div id="stats" class="panel">
+    <div class="row"><span id="pName">Pilot</span><span id="pLevel">Sv 1</span></div>
+    <div class="bar"><div id="hpBar" class="fill hp"></div><span id="hpTxt"></span></div>
+    <div class="bar"><div id="shBar" class="fill sh"></div><span id="shTxt"></span></div>
+    <div class="bar thin"><div id="xpBar" class="fill xp"></div></div>
+    <div class="row money"><span>◆ <b id="credits">0</b></span><span class="kr">✦ <b id="kristal">0</b></span></div>
+  </div>
+  <canvas id="minimap" width="140" height="140"></canvas>
+  <div id="targetPanel" class="panel hidden">
+    <div id="tName">Hedef</div>
+    <div class="bar"><div id="tHp" class="fill hp"></div></div>
+    <div class="bar"><div id="tSh" class="fill sh"></div></div>
+  </div>
+  <div id="safeTag" class="hidden">GÜVENLİ BÖLGE</div>
+  <div id="chatLog"></div>
+  <div id="toasts"></div>
+  <div id="leftBtns">
+    <button id="btnHangar" class="round">🛠<small>HANGAR</small></button>
+    <button id="btnChat" class="round">💬<small>SOHBET</small></button>
+  </div>
+  <div id="rightBtns">
+    <button id="btnRocket" class="round big2">🚀<small>ROKET</small><i id="rocketCd"></i></button>
+    <button id="btnAttack" class="round big">⚡<small>SALDIR</small></button>
+  </div>
+</div>
+
+<!-- Hangar -->
+<div id="hangar" class="overlay hidden">
+  <div class="panel wide">
+    <div class="row"><h2>HANGAR</h2><button id="closeHangar" class="x">✕</button></div>
+    <div class="row money"><span>◆ <b id="hCredits">0</b> kredi</span><span class="kr">✦ <b id="hKristal">0</b> kristal</span></div>
+    <div id="upList"></div>
+    <p class="note">Kristal: güçlü uzaylılardan ve kutulardan düşer. Seviye 5 üstü geliştirmeler kristal ister.</p>
+  </div>
+</div>
+
+<!-- Sohbet -->
+<div id="chatBox" class="overlay hidden">
+  <div class="panel wide">
+    <div class="row"><h2>SOHBET</h2><button id="closeChat" class="x">✕</button></div>
+    <div id="chatFull"></div>
+    <form id="chatForm"><input id="chatInput" maxlength="120" placeholder="Mesaj yaz..." autocomplete="off"><button class="primary">Gönder</button></form>
+  </div>
+</div>
+
+<!-- Ölüm -->
+<div id="deadBox" class="overlay hidden">
+  <div class="panel">
+    <h2>GEMİN YOK EDİLDİ</h2>
+    <p id="deadBy"></p>
+    <button id="btnRespawn" class="primary">ÜSSE DÖN</button>
+  </div>
+</div>
+
+<script src="/shared/sim.js"></script>
+<script src="client.js"></script>
+</body>
+</html>

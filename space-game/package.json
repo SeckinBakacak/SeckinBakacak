@@ -1,0 +1,13 @@
+{
+  "name": "nebula-avcilari",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mobil öncelikli, tarayıcıda çalışan çok oyunculu uzay oyunu",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "build:standalone": "node tools/build-standalone.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": { "ws": "^8.18.0" }
+}

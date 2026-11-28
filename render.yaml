@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: nebula-avcilari
+    runtime: node
+    rootDir: space-game
+    buildCommand: npm install
+    startCommand: npm start
+    plan: free
+    healthCheckPath: /health
